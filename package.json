@@ -1,0 +1,38 @@
+{
+	"name": "fintrack-api",
+	"version": "1.0.0",
+	"type": "module",
+	"scripts": {
+		"dev": "tsx watch src/server.ts",
+		"build": "tsc",
+		"start": "node dist/server.js",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "tsx src/db/migrate.ts",
+		"db:studio": "drizzle-kit studio",
+		"docker:infra:up": "docker compose up -d --wait",
+		"docker:infra:down": "docker compose down",
+		"docker:infra:cleanup": "docker compose down --volumes --remove-orphans && rm -rf storage",
+		"docker:infra:logs": "docker compose logs -f"
+	},
+	"dependencies": {
+		"@fastify/cookie": "^11.0.2",
+		"@fastify/cors": "^10.0.2",
+		"@fastify/jwt": "^9.1.0",
+		"@fastify/swagger": "^9.5.1",
+		"@fastify/swagger-ui": "^5.2.3",
+		"bcryptjs": "^3.0.2",
+		"dotenv": "^17.4.2",
+		"drizzle-orm": "^0.44.7",
+		"fastify": "^5.3.3",
+		"fastify-plugin": "^5.0.1",
+		"postgres": "^3.4.9",
+		"zod": "^3.25.64"
+	},
+	"devDependencies": {
+		"@types/bcryptjs": "^2.4.6",
+		"@types/node": "^22.19.21",
+		"drizzle-kit": "^0.31.1",
+		"tsx": "^4.19.4",
+		"typescript": "^5.8.3"
+	}
+}
